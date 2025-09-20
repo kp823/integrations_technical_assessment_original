@@ -3,12 +3,14 @@ import {
     Box,
     TextField,
     Button,
+    Typography,
 } from '@mui/material';
 import axios from 'axios';
 
 const endpointMapping = {
     'Notion': 'notion',
     'Airtable': 'airtable',
+    'HubSpot': 'hubspot'
 };
 
 export const DataForm = ({ integrationType, credentials }) => {
@@ -30,13 +32,19 @@ export const DataForm = ({ integrationType, credentials }) => {
     return (
         <Box display='flex' justifyContent='center' alignItems='center' flexDirection='column' width='100%'>
             <Box display='flex' flexDirection='column' width='100%'>
-                <TextField
-                    label="Loaded Data"
-                    value={loadedData || ''}
-                    sx={{mt: 2}}
-                    InputLabelProps={{ shrink: true }}
-                    disabled
-                />
+                <Box sx={{ mt: 2 }}>
+                    <Typography variant="h6">Contacts</Typography>
+                    {loadedData && loadedData.length > 0 ? (
+                        loadedData.map(contact => (
+                            <Box key={contact.id} sx={{ p: 1, borderBottom: '1px solid gray' }}>
+                                <Typography>Name: {contact.name}</Typography>
+                                <Typography>Email: {contact.email}</Typography>
+                            </Box>
+                        ))
+                    ) : (
+                        <Typography>No contacts found.</Typography>
+                    )}
+                </Box>
                 <Button
                     onClick={handleLoad}
                     sx={{mt: 2}}

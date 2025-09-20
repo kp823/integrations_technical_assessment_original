@@ -1,0 +1,36 @@
+# Byte-compiled / optimized / compiled files
+__pycache__/
+*.pyc
+*.pyd
+*.pyo
+*.egg-info/
+.pytest_cache/
+
+# Virtual environment
+.venv/
+env/
+venv/
+/tmp/
+
+# Editor/IDE specific files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Logs and databases
+*.log
+*.sqlite3
+*.db
+
+# Configuration and sensitive files
+.env
+*.ini
+*.json
+*.yaml
+*.yml
+!settings.json # Example: if you want to include a specific settings file
+
+# Build artifacts
+dist/
+build/
